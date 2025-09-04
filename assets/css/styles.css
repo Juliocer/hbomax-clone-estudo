@@ -1,0 +1,476 @@
+@import url(./global.css);
+
+.menu{
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    top: 0;
+    background: var(--nav-bg-color);
+    position: fixed;
+}
+
+.menu__logo{
+  max-width: 160px;
+}
+
+.menu__logo-image {
+  width: 100%;
+}
+
+.menu__button {
+  text-decoration: none;
+  margin-right: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--text-color);
+}
+
+.button__menu--gradient{
+  padding: 8px 24px;
+  border-radius: 500px;
+  background: var(--secondary-color);
+  transition: background 1s, color 1s;
+}
+
+.button__menu--gradient:hover{
+  background-color: var(--btn-link-bg-color);
+  color: var(--btn-link-color);
+}
+
+/*--------------------- header --------------------------*/
+
+.header{
+  margin-top: 50px;
+  padding: 100px 0 300px 0;
+  background: linear-gradient(-45deg, #56125b, #0f0f10, #271e6e);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite alternate;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.header__content{
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.header__logos{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.header__logo{
+  object-fit: contain;
+}
+
+.header__title{
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 3rem;
+}
+
+.header__title--light{
+  display: block;
+  font-weight: lighter;
+  font-size: 2rem;
+}
+
+.linha{
+  width: 70%;
+  max-width: 700px;
+  height: 5px;
+  background: var(--divider-bg-color);
+}
+
+.offer{
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.offer__price{
+  font-family: "Raleway", sans-serif;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.offer__price--small{
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.button{
+  padding: 16px 40px;
+  background-color: var(--tertiary-color);
+  border-radius: 500px;
+  font-weight: 700;
+  color: var(--text-color);
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.button.button--gradient{
+  background: var(--btn-bg-color-gradient);
+  outline: 3px solid transparent;
+  transition: background 1s, outline 1s, transform 1s;
+  background-size: 250%;
+}
+
+.button.button--gradient:hover{
+  background-color: transparent;
+  background-position: 100%;
+  outline: 2px solid var(--secondary-color);
+  transform: scale(1.05);
+}
+
+.header__button{
+  animation: wiggle 2.2s linear infinite;
+}
+
+@keyframes wiggle {
+  0%,
+  10% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(-15deg);
+  }
+  20% {
+    transform: rotate(10deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  30% {
+    transform: rotate(10deg);
+  }
+  35% {
+    transform: rotate(-10deg);
+  }
+  40%,
+  100% {
+    transform: rotate(0);
+  }
+}
+
+.text--small{
+  max-width: 300px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+/*-------------------- Main ------------------------------*/
+
+.planos{
+  background: url("../img/img_background/background-movies-series.png");
+  background-size: cover;
+}
+
+.container{
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.title{
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.planos__assinatura{
+  display: flex;
+  justify-content: space-around;
+  gap: 80px;
+  margin: 40px 0;
+  perspective: 2000px;
+  perspective-origin: top;
+}
+
+.cartão__assinatura{
+  background: var(--card-bg-color);
+  padding: 40px 60px;
+  border-radius: 8px;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 1s ease-in-out;
+}
+
+.planos__assinatura:has(.cartão__assinatura:nth-child(1):hover)
+.cartão__assinatura:nth-child(2) {
+  transform: rotateY(-45deg);
+}
+
+.planos__assinatura:has(.cartão__assinatura:nth-child(2):hover)
+  .cartão__assinatura:nth-child(1) {
+  transform: rotateY(45deg);
+}
+
+.plano__assinatura{
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.preco__assinatura{
+  font-size: 2rem;
+  font-family: "Raleway", sans-serif;
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.descrição__assinatura{
+  text-align: left;
+  list-style: none;
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+  padding-left: 14px;
+}
+
+.descrição__assinatura::marker{
+  content: "+";
+  font-size: 2rem;
+  margin: 0 8px 0 0;
+}
+
+/*--------------- novos universos -----------------*/
+
+.contents{
+  margin: 100px auto;
+}
+
+.contents__container{
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.contents__card{
+  border-radius: 16px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid transparent;
+  transition: transform 0.8s, background 0.8s, border 1s;
+}
+
+.contents__card:hover{
+  transform: scale(1.05);
+  border: 2px solid var(--tertiary-color);
+}
+
+.contents__card:hover .contents__image{
+  opacity: 0;
+}
+
+.contents__image {
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 2s;
+}
+
+.contents__card:nth-child(1):hover{
+  background-image: url("../img/primeira_img_background/segunda_img_background/hbo-hover_0.webp");
+}
+
+.contents__card:nth-child(2):hover{
+  background-image: url("../img/primeira_img_background/segunda_img_background/MAX-Hover.webp");
+}
+
+.contents__card:nth-child(3):hover{
+  background-image: url("../img/primeira_img_background/segunda_img_background/DC-Hover.webp");
+}
+
+.contents__card:nth-child(4):hover{
+  background-image: url("../img/primeira_img_background/segunda_img_background/WB-Hover.webp");
+}
+
+.contents__card:nth-child(5):hover{
+  background-image: url("../img/primeira_img_background/segunda_img_background/CN-Hover.png");
+}
+
+.contents__card:nth-child(6):hover{
+  background-image: url("../img/primeira_img_background/segunda_img_background/UCL-Hover.webp");
+}
+
+/*----------------------- Footer ------------------------------*/
+
+.footer{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer__link{
+  font-family: "Raleway", sans-serif;
+  font-weight: bold;
+  color: var(--link-color);
+  text-transform: uppercase;
+  text-decoration: none;
+  margin: 0 14px;
+  letter-spacing: 2px;
+  transition: color 0.5s;
+  font-size: 0.875rem;
+}
+
+.footer__link:hover{
+  color: var(--text-color);
+}
+
+.footer__legal{
+  width: 100%;
+  font-size: 0.75rem;
+  margin: 16px 0;
+  color: var(--link-color);
+}
+
+.footer__social{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 80px;
+}
+
+/* Media Queries */
+
+@media screen and (max-width: 1200px) {
+    .planos__assinatura{
+      gap: 40px;
+    }
+
+    .contents__container{
+      gap: 32px;
+    }
+}
+
+@media screen and (max-width: 1140px){
+  .planos__assinatura{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cartão__assinatura{
+    max-width: 600px;
+  }
+}
+
+@media screen and (max-width: 800px){
+  .contents__container{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 480px){
+  
+  section{
+    scroll-margin-top: 120px;
+  }
+
+  .menu{
+    height: 125px;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .menu__logo{
+    max-width: 100px;
+    max-height: 40px;
+    margin-bottom: 20px;
+  }
+
+  .menu__logo-image{
+    max-width: 100px;
+    max-height: 70px;
+  }
+
+  .menu__button{
+    margin: 0;
+    margin-left: 40px;
+  }
+
+  .header{
+    margin-top: 128px !important;
+  }
+
+  .footer__link{
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .preco__assinatura{
+    font-size: 1.5rem;
+  }
+
+  .descrição__assinatura{
+    font-size: 1rem;
+  }
+
+  .plano__assinatura{
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .cartão__assinatura{
+    padding: 40px;
+  }
+
+  .contents__container{
+    grid-template-columns: repeat(6, 100%);
+    grid-auto-flow: column;
+    overflow: auto hidden;
+  }
+}
+
+@media (pointer: coarse) {
+  .contents__card:hover{
+    transform: none;
+  }
+
+  .planos__assinatura:has(.cartão__assinatura:nth-child(1):hover)
+    .cartão__assinatura:nth-child(2),
+  .planos__assinatura:has(.cartão__assinatura:nth-child(2):hover)
+    .cartão__assinatura:nth-child(1) {
+    transform: none;
+  }
+}
+
+::-webkit-scrollbar{
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background: var(--tertiary-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background: var(--secondary-color);
+}
